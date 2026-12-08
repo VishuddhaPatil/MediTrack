@@ -1,0 +1,16 @@
+
+# IntelliJ files
+.idea/
+*.iml
+
+# Compiled Java files
+out/
+build/
+*.class
+
+# Private hospital and patient data
+data/
+
+# Operating system files
+.DS_Store
+Thumbs.db
