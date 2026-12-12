@@ -13,35 +13,53 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Main entry point for the MediTrack Hospital Management System.
+ *
+ * <p>Provides a console-based menu for managing doctors, patients,
+ * appointments, billing, data persistence, and recommendations.</p>
+ *
+ * @author Vishuddha Patil
+ * @version 1.0
+ */
 public class Main {
 
+    /** Scanner used to read console input. */
     private static final Scanner scanner = new Scanner(System.in);
 
-    // Shared service instances
+    /** Shared doctor management service. */
     private static final DoctorService doctorService =
             new DoctorService();
 
+    /** Shared patient management service. */
     private static final PatientService patientService =
             new PatientService();
 
+    /** Shared appointment management service. */
     private static final AppointmentService appointmentService =
             new AppointmentService();
 
+    /** Service that provides rule-based doctor recommendations. */
     private static final RuleBasedDoctorRecommendationService
             recommendationService =
             new RuleBasedDoctorRecommendationService();
 
+    /** Service that suggests available appointment slots. */
     private static final AppointmentSlotSuggestionService
             slotSuggestionService =
             new AppointmentSlotSuggestionService();
 
-    // Observer pattern
+    /** Subject used to notify appointment observers. */
     private static final AppointmentSubject appointmentSubject =
             new AppointmentSubject();
 
+    /** Date and time format accepted by the appointment booking menu. */
     private static final DateTimeFormatter DATE_FORMAT =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
+    /**
+     * Registers patient and doctor notification observers.
+     */
     static {
         appointmentSubject.addObserver(
                 new PatientNotificationObserver()
@@ -52,6 +70,14 @@ public class Main {
         );
     }
 
+    /**
+     * Starts the MediTrack application.
+     *
+     * <p>Displays application information, optionally loads saved records,
+     * and starts the interactive console menu.</p>
+     *
+     * @param args command-line arguments; use --loadData to load saved records
+     */
     public static void main(String[] args) {
 
         System.out.println("======================================");
@@ -75,7 +101,9 @@ public class Main {
         runMenu();
     }
 
-    // Load saved records.
+    /**
+     * Loads doctor, patient, and appointment records from CSV files.
+     */
     private static void loadData() {
 
         System.out.println("\n========== LOADING DATA ==========");
@@ -106,7 +134,12 @@ public class Main {
         }
     }
 
-    // Main application menu.
+    /**
+     * Displays the main menu and processes user selections.
+     *
+     * <p>The menu continues until the user selects the exit option.
+     * All records are saved before the application exits.</p>
+     */
     private static void runMenu() {
 
         boolean running = true;
@@ -212,7 +245,9 @@ public class Main {
         scanner.close();
     }
 
-    // Add a doctor.
+    /**
+     * Collects doctor information and registers a new doctor.
+     */
     private static void addDoctor() {
 
         System.out.println("\n========== ADD DOCTOR ==========");
@@ -263,7 +298,9 @@ public class Main {
                 + doctorService.getDoctorCount());
     }
 
-    // Display all doctors.
+    /**
+     * Retrieves and displays all registered doctors.
+     */
     private static void viewDoctors() {
 
         System.out.println("\n========== DOCTOR LIST ==========");
@@ -283,7 +320,9 @@ public class Main {
         }
     }
 
-    // Add a patient.
+    /**
+     * Collects patient information and registers a new patient.
+     */
     private static void addPatient() {
 
         System.out.println("\n========== ADD PATIENT ==========");
@@ -321,7 +360,9 @@ public class Main {
         System.out.println("Generated Patient ID: " + patient.getId());
     }
 
-    // Display all patients.
+    /**
+     * Retrieves and displays all registered patients.
+     */
     private static void viewPatients() {
 
         System.out.println("\n========== PATIENT LIST ==========");
@@ -341,7 +382,11 @@ public class Main {
         }
     }
 
-    // Book an appointment.
+    /**
+     * Books an appointment after validating the selected doctor and patient.
+     *
+     * <p>Accepts appointment date and time in yyyy-MM-dd HH:mm format.</p>
+     */
     private static void bookAppointment() {
 
         System.out.println("\n========== BOOK APPOINTMENT ==========");
@@ -392,7 +437,9 @@ public class Main {
         System.out.println("Appointment ID: " + appointment.getId());
     }
 
-    // Display all appointments.
+    /**
+     * Retrieves and displays all appointments.
+     */
     private static void viewAppointments() {
 
         System.out.println("\n========== APPOINTMENT LIST ==========");
@@ -410,7 +457,9 @@ public class Main {
         }
     }
 
-    // Cancel an appointment and notify observers.
+    /**
+     * Cancels an appointment and notifies registered observers.
+     */
     private static void cancelAppointment() {
 
         System.out.println("\n========== CANCEL APPOINTMENT ==========");
@@ -436,7 +485,9 @@ public class Main {
         );
     }
 
-    // Complete an appointment and notify observers.
+    /**
+     * Marks an appointment as completed and notifies registered observers.
+     */
     private static void completeAppointment() {
 
         System.out.println("\n========== COMPLETE APPOINTMENT ==========");
@@ -462,7 +513,9 @@ public class Main {
         );
     }
 
-    // Generate a bill.
+    /**
+     * Generates and displays a bill for an existing appointment.
+     */
     private static void generateBill() {
 
         System.out.println("\n========== GENERATE BILL ==========");
@@ -483,7 +536,9 @@ public class Main {
         bill.displayBill();
     }
 
-    // Save all records.
+    /**
+     * Saves all doctor, patient, and appointment records to CSV files.
+     */
     private static void saveAllData() {
 
         System.out.println("\n========== SAVING MEDITrack DATA ==========");
@@ -524,7 +579,9 @@ public class Main {
         }
     }
 
-    // Rule-based doctor recommendations.
+    /**
+     * Recommends available doctors based on specialization and optional budget.
+     */
     private static void recommendDoctors() {
 
         System.out.println("\n========== DOCTOR RECOMMENDATIONS ==========");
@@ -592,7 +649,12 @@ public class Main {
         }
     }
 
-    // Suggest available appointment slots.
+    /**
+     * Suggests available appointment slots for a selected doctor.
+     *
+     * <p>Uses the doctor's existing bookings and the requested working
+     * hours to identify available time slots.</p>
+     */
     private static void suggestAppointmentSlots() {
 
         System.out.println("\n========== APPOINTMENT SLOT SUGGESTIONS ==========");
